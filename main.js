@@ -50,7 +50,7 @@
       off1_title: "Desain kustom", off1_text: "Kami membuat kue khas sesuai tema, preferensi, dan acara. Setiap kue dipanggang dengan segar dan dihiasi dengan saksama.", off1_cta: "Lihat kue kami",
       off2_title: "Dibuat dengan kasih sayang", off2_text: "Kami memasak harian dengan bahan premium, tanpa pengawet, dan sekadar penuh kasih sayang.", off2_cta: "Lihat menu",
       menu_title: "Pilih kue Anda", menu_note: "Contoh kue dan harganya. Ganti di main.js dengan menu asli Anda.",
-      band: "Hidup pendek. Makan dessert dulu.",
+      band: "Hidup cuma sekali. Makan yang manis-manis dulu aja.",
       how_title: "Cara Pesan",
       s1_t: "Pilih", s1_p: "Pilih kue dari menu dan masukkan ke keranjang.",
       s2_t: "Konfirmasi", s2_p: "Buat pesanan, bayar lewat QRIS atau transfer, lalu kami konfirmasi waktu antar.",
