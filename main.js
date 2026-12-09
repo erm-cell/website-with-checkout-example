@@ -6,16 +6,16 @@
 
   // Sample cakes. Put a photo path in `image` (e.g. "img/cake1.jpg") to replace the placeholder.
   var CAKES = [
-    { id: 1, cat: "caketypes", name: "Elegant Vanilla", desc: "Classic vanilla sponge with buttercream filling.", desc_id: "Vanilla sponge klassik dengan isi buttercream.", price: 85000, image: "" },
-    { id: 2, cat: "caketypes", name: "Rich Chocolate", desc: "Decadent chocolate ganache with dark chocolate shavings.", desc_id: "Chocolate ganache tebal dengan shaving chocolate.", price: 95000, image: "" },
-    { id: 3, cat: "caketypes", name: "Strawberry Shortcake", desc: "Fresh strawberries with whipped cream on vanilla sponge.", desc_id: "Strawberry segar dengan whipped cream di atas sponge vanilla.", price: 90000, image: "" },
-    { id: 4, cat: "sizes", name: "Small (6 inch)", desc: "Serves 4-6 people", desc_id: "Melayani 4-6 orang", price: 0, image: "", tag: "Size" },
-    { id: 5, cat: "sizes", name: "Medium (8 inch)", desc: "Serves 8-10 people", desc_id: "Melayani 8-10 orang", price: 0, image: "", tag: "Size" },
-    { id: 6, cat: "sizes", name: "Large (10 inch)", desc: "Serves 12-14 people", desc_id: "Melayani 12-14 orang", price: 0, image: "", tag: "Size" },
-    { id: 7, cat: "addons", name: "Fresh Fruit Topping", desc: "Assorted fresh fruits on top", desc_id: "Fruit segar di atasnya", price: 15000, image: "" },
-    { id: 8, cat: "addons", name: "Extra Writing", desc: "Custom message on the cake", desc_id: "Pesan kustom di kue", price: 10000, image: "", tag: "Add-on" },
-    { id: 9, cat: "occasions", name: "Birthday Cake", desc: "With custom birthday message", desc_id: "Dengan pesan ulang tahun kustom", price: 0, image: "", tag: "Occasion" },
-    { id: 10, cat: "occasions", name: "Wedding Cake", desc: "Multi-tiered elegant design", desc_id: "Multi-tier desain elegan", price: 0, image: "", tag: "Occasion" }
+    { id: 1, cat: "addons", name: "Fresh Fruit Topping", desc: "Assorted fresh fruits on top", desc_id: "Fruit segar di atasnya", price: 15000, image: "Fresh Fruit Topping.png" },
+    { id: 2, cat: "addons", name: "Extra Writing", desc: "Custom message on the cake", desc_id: "Pesan kustom di kue", price: 10000, image: "Extra Writing.png" },
+    { id: 3, cat: "occasions", name: "Birthday Cake", desc: "With custom birthday message", desc_id: "Dengan pesan ulang tahun kustom", price: 0, image: "Birthday Cake.png" },
+    { id: 4, cat: "occasions", name: "Wedding Cake", desc: "Multi-tiered elegant design", desc_id: "Multi-tier desain elegan", price: 0, image: "Elegant Vanilla and Wedding Cake.png" },
+    { id: 5, cat: "caketypes", name: "Elegant Vanilla", desc: "Classic vanilla sponge with buttercream filling.", desc_id: "Vanilla sponge klassik dengan isi buttercream.", price: 85000, image: "Elegant Vanilla and Wedding Cake.png" },
+    { id: 6, cat: "caketypes", name: "Rich Chocolate", desc: "Decadent chocolate ganache with dark chocolate shavings.", desc_id: "Chocolate ganache tebal dengan shaving chocolate.", price: 95000, image: "Rich Chocolate.png" },
+    { id: 7, cat: "caketypes", name: "Strawberry Shortcake", desc: "Fresh strawberries with whipped cream on vanilla sponge.", desc_id: "Strawberry segar dengan whipped cream di atas sponge vanilla.", price: 90000, image: "Strawberry Shortcake.png" },
+    { id: 8, cat: "preorder", name: "All Size Cake", desc: "Serves various party sizes", desc_id: "Melayani berbagai ukuran pesanan", price: 0, image: "All Size Cake.png" },
+    { id: 9, cat: "preorder", name: "Half Size Cake", desc: "Serves 4-6 people", desc_id: "Melayani 4-6 orang", price: 0, image: "All Size Cake.png" },
+    { id: 10, cat: "preorder", name: "Quarter Size Cake", desc: "Serves 2-3 people", desc_id: "Melayani 2-3 orang", price: 0, image: "All Size Cake.png" }
   ];
 
   /* ---------- i18n ---------- */
@@ -43,7 +43,7 @@
     },
     id: {
       hotline: "Hotline", nav_home: "Beranda", nav_menu: "Menu ▾", nav_menu_plain: "Menu", nav_how: "Cara Pesan", nav_promo: "Promo", nav_loc: "Lokasi", nav_contact: "Kontak",
-      cat_all: "Semua kue", cat_cake: "Jenis kue", cat_occasion: "Kegiatan", cat_preorder: "Pre-order",
+      cat_all: "Semua kue", cat_addon: "Add-ons", cat_occasion: "Kegiatan", cat_preorder: "Pre-order",
       hero_title: "Kue kustom untuk setiap perayaan",
       hero_lead: "[T]Guild's bakary memastikan kue kustom dari nol, dipesan sesuai pesanan dan diantar ke depan pintu Anda., atau bisa diambil langsung.",
       hero_cta1: "Pesan sekarang", hero_cta2: "Cara pesan",
@@ -76,7 +76,7 @@
 
   /* ---------- Render ---------- */
   function renderChips() {
-    var cats = ["all", "caketypes", "sizes", "addon", "occasion", "preorder"];
+    var cats = ["all", "addon", "occasion", "preorder"];
     $("#chips").innerHTML = cats.map(function (c) {
       return '<button type="button" class="chip" data-cat="' + c + '" aria-pressed="' + (c === filter) + '">' + t("cat_" + c) + "</button>";
     }).join("");
