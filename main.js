@@ -2,63 +2,65 @@
   "use strict";
 
   /* ---------- CONFIG: edit these ---------- */
-  var WHATSAPP = (window.POC_CONFIG || {}).whatsapp || "6281200000000"; // set in config.js
+  var WHATSAPP = (window.POC_CONFIG || {}).whatsapp || "628XXXXXXXXXX"; // set in config.js
 
-  // Sample dishes. Put a photo path in `image` (e.g. "img/rendang.jpg") to replace the placeholder.
-  var DISHES = [
-    { id: 1, cat: "mains", name: "Ayam Goreng Kremes", desc: "Fried chicken with crispy kremes and sambal.", desc_id: "Ayam goreng dengan kremes renyah dan sambal.", price: 38000, image: "" },
-    { id: 2, cat: "mains", name: "Rendang Sapi", desc: "Beef slow-cooked in coconut milk and spices.", desc_id: "Daging sapi dimasak lama dengan santan dan rempah.", price: 65000, image: "" },
-    { id: 3, cat: "mains", name: "Semur Ayam", desc: "Chicken braised in sweet soy sauce with potato.", desc_id: "Ayam semur kecap manis dengan kentang.", price: 36000, image: "" },
-    { id: 4, cat: "rice", name: "Nasi Goreng Kampung", desc: "Homestyle fried rice with egg and crackers.", desc_id: "Nasi goreng rumahan dengan telur dan kerupuk.", price: 32000, image: "" },
-    { id: 5, cat: "rice", name: "Soto Ayam", desc: "Turmeric chicken soup with rice and egg.", desc_id: "Soto ayam kuah kuning dengan nasi dan telur.", price: 34000, image: "" },
-    { id: 6, cat: "sides", name: "Sayur Lodeh", desc: "Vegetables in a light coconut broth.", desc_id: "Sayuran dalam kuah santan ringan.", price: 24000, image: "" },
-    { id: 7, cat: "dessert", name: "Brownies Panggang", desc: "Fudgy homemade brownies, box of 9.", desc_id: "Brownies fudgy buatan rumah, isi 9.", price: 55000, image: "" },
-    { id: 8, cat: "preorder", name: "Nasi Box Keluarga", desc: "Serves 4: rice, two mains and veg. Order 1 day ahead.", desc_id: "Untuk 4 orang: nasi, dua lauk, dan sayur. Pesan H-1.", price: 180000, image: "", tag: "Pre-order" }
+  // Sample cakes. Put a photo path in `image` (e.g. "img/cake1.jpg") to replace the placeholder.
+  var CAKES = [
+    { id: 1, cat: "caketypes", name: "Elegant Vanilla", desc: "Classic vanilla sponge with buttercream filling.", desc_id: "Vanilla sponge klassik dengan isi buttercream.", price: 85000, image: "" },
+    { id: 2, cat: "caketypes", name: "Rich Chocolate", desc: "Decadent chocolate ganache with dark chocolate shavings.", desc_id: "Chocolate ganache tebal dengan shaving chocolate.", price: 95000, image: "" },
+    { id: 3, cat: "caketypes", name: "Strawberry Shortcake", desc: "Fresh strawberries with whipped cream on vanilla sponge.", desc_id: "Strawberry segar dengan whipped cream di atas sponge vanilla.", price: 90000, image: "" },
+    { id: 4, cat: "sizes", name: "Small (6 inch)", desc: "Serves 4-6 people", desc_id: "Melayani 4-6 orang", price: 0, image: "", tag: "Size" },
+    { id: 5, cat: "sizes", name: "Medium (8 inch)", desc: "Serves 8-10 people", desc_id: "Melayani 8-10 orang", price: 0, image: "", tag: "Size" },
+    { id: 6, cat: "sizes", name: "Large (10 inch)", desc: "Serves 12-14 people", desc_id: "Melayani 12-14 orang", price: 0, image: "", tag: "Size" },
+    { id: 7, cat: "addons", name: "Fresh Fruit Topping", desc: "Assorted fresh fruits on top", desc_id: "Fruit segar di atasnya", price: 15000, image: "" },
+    { id: 8, cat: "addons", name: "Extra Writing", desc: "Custom message on the cake", desc_id: "Pesan kustom di kue", price: 10000, image: "", tag: "Add-on" },
+    { id: 9, cat: "occasions", name: "Birthday Cake", desc: "With custom birthday message", desc_id: "Dengan pesan ulang tahun kustom", price: 0, image: "", tag: "Occasion" },
+    { id: 10, cat: "occasions", name: "Wedding Cake", desc: "Multi-tiered elegant design", desc_id: "Multi-tier desain elegan", price: 0, image: "", tag: "Occasion" }
   ];
 
   /* ---------- i18n ---------- */
   var T = {
     en: {
       hotline: "Hotline", nav_home: "Home", nav_menu: "Menu ▾", nav_menu_plain: "Menu", nav_how: "How to order", nav_promo: "Promotion", nav_loc: "Locations", nav_contact: "Contact",
-      cat_all: "All dishes", cat_rice: "Rice & Noodles", cat_mains: "Main dishes", cat_sides: "Sides & Veg", cat_dessert: "Sweets", cat_preorder: "Pre-order",
-      hero_eyebrow: "Homemade kitchen", hero_title: "Two chefs. One table.",
-      hero_lead: "Pair O' Chefs makes homemade food from scratch, cooked to order and delivered to your door.",
+      cat_all: "All cakes", cat_cake: "Cake types", cat_size: "Sizes", cat_addon: "Add-ons", cat_occasion: "Occasions", cat_preorder: "Pre-order",
+      hero_eyebrow: "Sweet creations", hero_title: "Handcrafted cakes for every celebration",
+      hero_lead: "[T]Guild's bakery makes custom cakes from scratch, baked to order and delivered to your door., or available for pickup.",
       hero_cta1: "Order now", hero_cta2: "How to order",
-      off1_eyebrow: "Delivery", off1_title: "Pair O' Chefs Kitchen", off1_text: "Home-cooked food made by the hands of our experienced chefs, from everyday favourites to slow-cooked classics. Delivery only, no walk-in orders.", off1_cta: "Delivery areas",
-      off2_eyebrow: "Homemade", off2_title: "Cooked fresh, every order", off2_text: "No factory food. We cook in small batches with fresh ingredients, the way it is done at home.", off2_cta: "See the menu",
-      menu_eyebrow: "Our menu", menu_title: "Pick your plate", menu_note: "Sample dishes and prices. Replace them in main.js with your real menu.",
-      band: "There's nothing better than a good meal shared with good company.",
+      off1_eyebrow: "Speciality cakes", off1_title: "Custom designs", off1_text: "We create bespoke cakes tailored to your theme, preferences, and occasion. Every cake is baked fresh and decorated with care.", off1_cta: "See our cakes",
+      off2_eyebrow: "Fresh baked", off2_title: "Made with love", off2_text: "We bake daily with premium ingredients, no preservatives, and a whole lot of passion.", off2_cta: "Browse menu",
+      menu_eyebrow: "Our menu", menu_title: "Pick your cake", menu_note: "Sample cakes and prices. Replace them in main.js with your real menu.",
+      band: "Life is short. Eat dessert first.",
       how_eyebrow: "Simple", how_title: "How to order",
-      s1_t: "Choose", s1_p: "Pick your dishes from the menu and add them to your cart.",
-      s2_t: "Confirm", s2_p: "Place your order, pay by QRIS or transfer, and send us the receipt on WhatsApp. We confirm the time and delivery fee.",
-      s3_t: "Enjoy", s3_p: "We deliver it fresh to your door.",
-      promo_eyebrow: "Promotion", promo_title: "Share a pair, save a little", promo_text: "Order any two main dishes together and get a free dessert to share. Valid for delivery orders.", promo_big: "2 mains + 1 dessert", promo_small: "Sample promo. Edit the text in index.html.",
-      loc_eyebrow: "Delivery only", loc_title: "Where we cook",
+      s1_t: "Choose", s1_p: "Pick your cakes from the menu and add them to your cart.",
+      s2_t: "Confirm", s2_p: "Place your order, pay by QRIS or transfer, and we'll confirm the delivery time.",
+      s3_t: "Enjoy", s3_p: "We deliver your cake fresh to your door, or you can pick it up.",
+      promo_eyebrow: "Promotion", promo_title: "Buy 2 get 1 free", promo_text: "Order any two cakes and get a third cupcake free. Valid for walk-in and delivery orders.", promo_big: "2 cakes + 1 cupcake free", promo_small: "Sample promo. Edit the text in index.html",
+      loc_eyebrow: "Delivery only", loc_title: "Where we bake",
       contact_eyebrow: "Contact us", contact_title: "Let's cook something", contact_text: "Questions about your order or the menu. We reply within one working day.",
       f_name: "Name", f_phone: "Phone", f_msg: "Message", f_send: "Send on WhatsApp",
-      foot_text: "Homemade food cooked by two chefs.", foot_explore: "Explore", foot_follow: "Follow", foot_built: "All rights reserved",
-      add: "Add to cart", added: "Added to cart", pre: "Pre-order", cart_empty: "Your cart is empty", order_hi: "Hi Pair O' Chefs, I would like to order:", total: "Total"
+      foot_text: "Handcrafted cakes for every occasion.", foot_explore: "Explore", foot_follow: "Follow", foot_built: "All rights reserved",
+      add: "Add to cart", added: "Added to cart", cart_empty: "Your cart is empty", order_hi: "Hi [T]Guild's bakery, I would like to order:", total: "Total"
     },
     id: {
       hotline: "Hotline", nav_home: "Beranda", nav_menu: "Menu ▾", nav_menu_plain: "Menu", nav_how: "Cara Pesan", nav_promo: "Promo", nav_loc: "Lokasi", nav_contact: "Kontak",
-      cat_all: "Semua menu", cat_rice: "Nasi & Mie", cat_mains: "Lauk Utama", cat_sides: "Pendamping & Sayur", cat_dessert: "Kue & Manis", cat_preorder: "Pre-order",
-      hero_eyebrow: "Dapur masakan rumahan", hero_title: "Dua koki. Satu meja.",
-      hero_lead: "Pair O' Chefs memasak makanan rumahan dari nol, dimasak sesuai pesanan dan diantar ke depan pintu Anda.",
+      cat_all: "Semua kue", cat_cake: "Jenis kue", cat_size: "Ukuran", cat_addon: "Ekstra", cat_occasion: "Kegiatan", cat_preorder: "Pre-order",
+      hero_eyebrow: "Pembuatan manis", hero_title: "Kue kustom untuk setiap perayaan",
+      hero_lead: "[T]Guild's bakary memastikan kue kustom dari nol, dipesan sesuai pesanan dan diantar ke depan pintu Anda., atau bisa diambil langsung.",
       hero_cta1: "Pesan sekarang", hero_cta2: "Cara pesan",
-      off1_eyebrow: "Antar", off1_title: "Dapur Pair O' Chefs", off1_text: "Masakan rumahan dari tangan koki berpengalaman, dari menu favorit sehari-hari sampai hidangan masak lama. Hanya pesan antar, tidak melayani pesanan di tempat.", off1_cta: "Area antar",
-      off2_eyebrow: "Rumahan", off2_title: "Dimasak segar, setiap pesanan", off2_text: "Bukan makanan pabrik. Kami masak dalam porsi kecil dengan bahan segar, seperti di rumah.", off2_cta: "Lihat menu",
-      menu_eyebrow: "Menu kami", menu_title: "Pilih hidangan Anda", menu_note: "Contoh menu dan harga. Ganti di main.js dengan menu asli Anda.",
-      band: "Tidak ada yang lebih baik dari makanan enak yang dinikmati bersama orang tersayang.",
+      off1_eyebrow: "Kue khas", off1_title: "Desain kustom", off1_text: "Kami membuat kue khas sesuai tema, preferensi, dan acara. Setiap kue dipanggang dengan segar dan dihiasi dengan saksama.", off1_cta: "Lihat kue kami",
+      off2_eyebrow: "Segar dibuat", off2_title: "Dibuat dengan kasih sayang", off2_text: "Kami memasak harian dengan bahan premium, tanpa pengawet, dan sekadar penuh kasih sayang.", off2_cta: "Lihat menu",
+      menu_eyebrow: "Menu kami", menu_title: "Pilih kue Anda", menu_note: "Contoh kue dan harganya. Ganti di main.js dengan menu asli Anda.",
+      band: "Hidup pendek. Makan dessert dulu.",
       how_eyebrow: "Mudah", how_title: "Cara Pesan",
-      s1_t: "Pilih", s1_p: "Pilih hidangan dari menu dan masukkan ke keranjang.",
-      s2_t: "Konfirmasi", s2_p: "Buat pesanan, bayar lewat QRIS atau transfer, lalu kirim bukti bayar lewat WhatsApp. Kami konfirmasi waktu dan ongkir.",
-      s3_t: "Nikmati", s3_p: "Kami antar segar ke depan pintu Anda.",
-      promo_eyebrow: "Promo", promo_title: "Berdua lebih hemat", promo_text: "Pesan dua hidangan utama sekaligus dan dapatkan dessert gratis untuk dinikmati bersama. Berlaku untuk pesanan antar.", promo_big: "2 hidangan utama + 1 dessert", promo_small: "Contoh promo. Ubah teks di index.html.",
-      loc_eyebrow: "Hanya pesan antar", loc_title: "Dapur kami",
-      contact_eyebrow: "Hubungi kami", contact_title: "Ayo masak bersama", contact_text: "Pertanyaan tentang pesanan atau menu. Kami balas dalam satu hari kerja.",
+      s1_t: "Pilih", s1_p: "Pilih kue dari menu dan masukkan ke keranjang.",
+      s2_t: "Konfirmasi", s2_p: "Buat pesanan, bayar lewat QRIS atau transfer, lalu kami konfirmasi waktu antar.",
+      s3_t: "Nikmati", s3_p: "Kamiantar kue segar ke depan pintu Anda, atau bisa diambil langsung.",
+      promo_eyebrow: "Promo", promo_title: "Beli 2 dapat 1 gratis", promo_text: "Pesan dua kue dan dapatkan cupcake ketiga gratis. Berlaku untuk pesanan di tempat dan antar.", promo_big: "2 kue + 1 cupcake gratis", promo_small: "Contoh promo. Ubah teks di index.html",
+      loc_eyebrow: "Hanya pesan antar", loc_title: "Di mana kami membak",
+      contact_eyebrow: "Hubungi kami", contact_title: "Ayo buat sesuatu yang manis", contact_text: "Pertanyaan tentang pesanan atau menu kue. Kami balas dalam satu hari kerja.",
       f_name: "Nama", f_phone: "Telepon", f_msg: "Pesan", f_send: "Kirim lewat WhatsApp",
-      foot_text: "Makanan rumahan dimasak oleh dua koki.", foot_explore: "Jelajahi", foot_follow: "Ikuti", foot_built: "Hak cipta dilindungi",
-      add: "Tambah ke keranjang", added: "Masuk keranjang", pre: "Pre-order", cart_empty: "Keranjang masih kosong", order_hi: "Halo Pair O' Chefs, saya ingin memesan:", total: "Total"
+      foot_text: "Kue kustom untuk setiap acara.", foot_explore: "Jelajahi", foot_follow: "Ikuti", foot_built: "Hak cipta dilindungi",
+      add: "Tambah ke keranjang", added: "Masuk keranjang", cart_empty: "Keranjang masih kosong", order_hi: "Halo [T]Guild's bakery, saya ingin memesan:", total: "Total"
     }
   };
 
@@ -73,24 +75,22 @@
   function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
 
   /* ---------- Render ---------- */
-  var FISH = '<svg viewBox="0 0 100 60" aria-hidden="true"><path d="M10 26 H90 C90 46 72 56 50 56 C28 56 10 46 10 26 Z"/><path d="M36 18 q-5 -6 0 -12 M50 18 q-5 -6 0 -12 M64 18 q-5 -6 0 -12"/></svg>';
-
   function renderChips() {
-    var cats = ["all", "mains", "rice", "sides", "dessert", "preorder"];
+    var cats = ["all", "caketypes", "sizes", "addon", "occasion", "preorder"];
     $("#chips").innerHTML = cats.map(function (c) {
       return '<button type="button" class="chip" data-cat="' + c + '" aria-pressed="' + (c === filter) + '">' + t("cat_" + c) + "</button>";
     }).join("");
   }
 
   function renderGrid() {
-    var list = DISHES.filter(function (d) { return filter === "all" || d.cat === filter; });
+    var list = CAKES.filter(function (d) { return filter === "all" || d.cat === filter; });
     $("#grid").innerHTML = list.map(function (d) {
-      var art = d.image ? '<img src="' + d.image + '" alt="' + d.name + '" loading="lazy">' : FISH;
+      var art = d.image ? '<img src="' + d.image + '" alt="' + d.name + '" loading="lazy">' : '<svg viewBox="0 0 100 60" aria-hidden="true"><path d="M10 26 H90 C90 46 72 56 50 56 C28 56 10 46 10 26 Z"/></svg>';
       var tag = d.tag ? '<span class="tag">' + t("pre") + "</span>" : "";
       return '<article class="card"><div class="card__art">' + art + tag + '</div>' +
         '<div class="card__body"><h3>' + d.name + "</h3><p>" + (lang === "id" && d.desc_id ? d.desc_id : d.desc) + "</p>" +
         '<div class="card__foot"><span class="price">' + rp(d.price) + "</span>" +
-        '<button type="button" class="btn btn--sm" data-add="' + d.id + '">' + t("add") + "</button></div></div></article>";
+        '<button type="button" class="btn btn--sm" data-add="' + d.id + '">' + t("add") + "</button></div></article>";
     }).join("");
   }
 
@@ -108,7 +108,7 @@
     store("poc-cart", JSON.stringify(cart));
     // snapshot of cart lines so checkout.html can show names and prices
     var lines = Object.keys(cart).map(function (id) {
-      var d = DISHES.filter(function (x) { return String(x.id) === id; })[0];
+      var d = CAKES.filter(function (x) { return String(x.id) === id; })[0];
       return d ? { id: d.id, name: d.name, price: d.price, qty: cart[id] } : null;
     }).filter(Boolean);
     store("poc-cart-lines", JSON.stringify(lines));
@@ -121,7 +121,7 @@
   function orderText() {
     var total = 0;
     var lines = Object.keys(cart).map(function (id) {
-      var d = DISHES.filter(function (x) { return String(x.id) === id; })[0];
+      var d = CAKES.filter(function (x) { return String(x.id) === id; })[0];
       if (!d) return "";
       total += d.price * cart[id];
       return "- " + cart[id] + "x " + d.name + " (" + rp(d.price * cart[id]) + ")";

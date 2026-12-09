@@ -2,7 +2,7 @@
   "use strict";
 
   var CFG = window.POC_CONFIG || {};
-  var WHATSAPP = CFG.whatsapp || "6281200000000";
+  var WHATSAPP = CFG.whatsapp || "628XXXXXXXXXX";
 
   function $(s) { return document.querySelector(s); }
   function $$(s) { return Array.prototype.slice.call(document.querySelectorAll(s)); }
@@ -16,14 +16,13 @@
     clearTimeout(toast._t); toast._t = setTimeout(function () { el.classList.remove("is-on"); }, 2400);
   }
 
-
   /* ---------- Language (shared with the main page) ---------- */
   var T = {
     en: {
-      back: "← Back to menu", empty_t: "Your cart is empty", empty_p: "Add a few dishes first, then come back to see your invoice.", empty_a: "Browse the menu",
+      back: "← Back to menu", empty_t: "Your cart is empty", empty_p: "Add a few cakes first, then come back to see your invoice.", empty_a: "Browse the menu",
       inv_date: "Date", deliver_to: "Deliver to", f_name: "Name *", f_phone: "Phone / WhatsApp *", f_addr: "Delivery address *",
       f_notes: "Notes (allergies, preferred time, landmarks)", only_note: "Delivery only. We do not take walk-in orders.",
-      items: "Items", h_item: "Item", h_price: "Price", h_qty: "Qty", h_amt: "Amount",
+      items: "Items", h_item: "Cake", h_price: "Price", h_qty: "Qty", h_amt: "Amount",
       subtotal: "Subtotal", uniq: "Unique code", delivery: "Delivery fee", delivery_v: "Confirmed on WhatsApp", total: "Total to pay",
       uniq_note: "The unique code lets us match your payment to this invoice. Please pay the exact total.",
       place: "Place order & show payment", clear: "Clear cart", payment: "Payment", tab_bank: "Bank transfer",
@@ -44,9 +43,9 @@
       back: "← Kembali ke menu", empty_t: "Keranjang masih kosong", empty_p: "Tambahkan beberapa hidangan dulu, lalu kembali untuk melihat invoice Anda.", empty_a: "Lihat menu",
       inv_date: "Tanggal", deliver_to: "Dikirim ke", f_name: "Nama *", f_phone: "Telepon / WhatsApp *", f_addr: "Alamat pengantaran *",
       f_notes: "Catatan (alergi, jam yang diinginkan, patokan alamat)", only_note: "Hanya pesan antar. Kami tidak melayani pesanan di tempat.",
-      items: "Pesanan", h_item: "Menu", h_price: "Harga", h_qty: "Jml", h_amt: "Jumlah",
+      items: "Pesanan", h_item: "Kue", h_price: "Harga", h_qty: "Jml", h_amt: "Jumlah",
       subtotal: "Subtotal", uniq: "Kode unik", delivery: "Ongkos kirim", delivery_v: "Dikonfirmasi lewat WhatsApp", total: "Total bayar",
-      uniq_note: "Kode unik membantu kami mencocokkan pembayaran Anda dengan invoice ini. Mohon bayar sesuai total persis.",
+      uniq_note: "Kodeunik membantu kami mencocokkan pembayaran Anda dengan invoice ini. Mohon bayar sesuai total persis.",
       place: "Buat pesanan & tampilkan pembayaran", clear: "Kosongkan keranjang", payment: "Pembayaran", tab_bank: "Transfer bank",
       qris_missing: "Gambar QRIS belum ditambahkan.<br>Simpan sebagai <code>qris.png</code> di repo.",
       st1: "Buka e-wallet atau aplikasi mobile banking, lalu pilih <strong>Scan / QRIS</strong>.",
@@ -131,7 +130,6 @@
   }
 
   /* ---------- Render ---------- */
-  
   function render() {
     applyStatic();
     var has = lines.length > 0;
@@ -171,7 +169,7 @@
     $("#paidBtn").textContent = inv.stage === "claimed" ? t("paid_again") : t("paid");
   }
 
-  $("#storeName").textContent = CFG.storeName || "Pair O' Chefs";
+  $("#storeName").textContent = CFG.storeName || "[T]Guild's bakery";
   $("#storeAddr").textContent = CFG.storeAddress || "";
   $("#storeMail").textContent = CFG.storeEmail || "";
 
@@ -238,7 +236,7 @@
   $("#paidBtn").addEventListener("click", function () {
     var c = customer();
     // The shop owner reads this, so it is always in Indonesian.
-    var msg = "Halo " + (CFG.storeName || "Pair O' Chefs") + ", saya sudah membayar invoice " + inv.no + ".\n\n" +
+    var msg = "Halo " + (CFG.storeName || "[T]Guild's bakery") + ", saya sudah membayar invoice " + inv.no + ".\n\n" +
       lines.map(function (l) { return "- " + l.qty + "x " + l.name + " (" + rp(l.price * l.qty) + ")"; }).join("\n") +
       "\nSubtotal: " + rp(subtotal()) + "\nKode unik: " + rp(inv.code) + "\nTotal dibayar: " + rp(total()) + "\n\n" +
       "Nama: " + c.name + "\nTelepon: " + c.phone + "\nAlamat: " + c.address +
