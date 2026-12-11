@@ -301,3 +301,8 @@ button.link-quiet { background: none; border: 0; border-bottom: 2px solid var(--
 .lang--dark button[aria-pressed="true"] { opacity: 1; background: rgba(217, 74, 106, .12); }
 .inv-totals { max-width: 440px; }
 .inv-totals dt { white-space: nowrap; }
+
+/* Size picker on cake cards */
+.size { display: grid; gap: 4px; margin: var(--s1) 0; font: 600 12px var(--font-body); letter-spacing: .06em; color: var(--pink-900); }
+.size select { font: 500 14px var(--font-body); padding: 10px 12px; border: 1.5px solid var(--pink-900); border-radius: var(--r-sm); background: var(--white); color: var(--soft-black); width: 100%; }
+.size select:focus { outline: 3px solid var(--focus); outline-offset: 0; }
