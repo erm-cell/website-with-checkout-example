@@ -23,8 +23,9 @@
     en: {
       hotline: "Hotline", nav_home: "Home", nav_menu: "Menu ▾", nav_menu_plain: "Menu", nav_how: "How to order", nav_promo: "Promotion", nav_loc: "Locations", nav_contact: "Contact",
       cat_all: "All cakes", cat_addon: "Add-ons", cat_occasion: "Occasions", cat_preorder: "Pre-order",
+      cat_addons: "Add-ons", cat_occasions: "Occasions", cat_caketypes: "Cake types", contact_eyebrow: "Contact us", quote: "Ask for quote", quote_hi: "Hi [T]Guild's bakery, I would like a price quote for:",
       hero_title: "Handcrafted cakes for every celebration",
-      hero_lead: "[T]Guild's bakery makes custom cakes from scratch, baked to order and delivered to your door., or available for pickup.",
+      hero_lead: "[T]Guild's bakery makes custom cakes from scratch, baked to order and delivered to your door, or available for pickup.",
       hero_cta1: "Order now", hero_cta2: "How to order",
       off1_title: "Custom designs", off1_text: "We create bespoke cakes tailored to your theme, preferences, and occasion. Every cake is baked fresh and decorated with care.", off1_cta: "See our cakes",
       off2_title: "Made with love", off2_text: "We bake daily with premium ingredients, no preservatives, and a whole lot of passion.", off2_cta: "Browse menu",
@@ -34,9 +35,9 @@
       s1_t: "Choose", s1_p: "Pick your cakes from the menu and add them to your cart.",
       s2_t: "Confirm", s2_p: "Place your order, pay by QRIS or transfer, and we'll confirm the delivery time.",
       s3_t: "Enjoy", s3_p: "We deliver your cake fresh to your door, or you can pick it up.",
-      promo_title: "Buy 2 get 1 free", promo_text: "Order any two cakes and get a third cupcake free. Valid for walk-in and delivery orders.", promo_big: "2 cakes + 1 cupcake free", promo_small: "Sample promo. Edit the text in index.html",
+      promo_title: "Buy 2 get 1 free", promo_text: "Order any two cakes and get a third cupcake free. Valid for walk-in and delivery orders.", promo_big: "2 cakes + 1 cupcake free", promo_small: "While stocks last.",
       loc_title: "Where we bake",
-      contact_title: "Let's cook something", contact_text: "Questions about your order or the menu. We reply within one working day.",
+      contact_title: "Let's create something sweet", contact_text: "Questions about your order or custom cake request. We reply within one working day.",
       f_name: "Name", f_phone: "Phone", f_msg: "Message", f_send: "Send on WhatsApp",
       foot_text: "Handcrafted cakes for every occasion.", foot_explore: "Explore", foot_follow: "Follow", foot_built: "All rights reserved",
       add: "Add to cart", added: "Added to cart", cart_empty: "Your cart is empty", order_hi: "Hi [T]Guild's bakery, I would like to order:", total: "Total"
@@ -44,20 +45,21 @@
     id: {
       hotline: "Hotline", nav_home: "Beranda", nav_menu: "Menu ▾", nav_menu_plain: "Menu", nav_how: "Cara Pesan", nav_promo: "Promo", nav_loc: "Lokasi", nav_contact: "Kontak",
       cat_all: "Semua kue", cat_addon: "Add-ons", cat_occasion: "Kegiatan", cat_preorder: "Pre-order",
+      cat_addons: "Add-ons", cat_occasions: "Kegiatan", cat_caketypes: "Jenis kue", contact_eyebrow: "Hubungi kami", quote: "Minta penawaran", quote_hi: "Halo [T]Guild's bakery, saya ingin menanyakan harga untuk:",
       hero_title: "Kue kustom untuk setiap perayaan",
-      hero_lead: "[T]Guild's bakary memastikan kue kustom dari nol, dipesan sesuai pesanan dan diantar ke depan pintu Anda., atau bisa diambil langsung.",
+      hero_lead: "[T]Guild's bakery membuat kue kustom dari nol, dipanggang sesuai pesanan dan diantar ke depan pintu Anda, atau bisa diambil langsung.",
       hero_cta1: "Pesan sekarang", hero_cta2: "Cara pesan",
       off1_title: "Desain kustom", off1_text: "Kami membuat kue khas sesuai tema, preferensi, dan acara. Setiap kue dipanggang dengan segar dan dihiasi dengan saksama.", off1_cta: "Lihat kue kami",
-      off2_title: "Dibuat dengan kasih sayang", off2_text: "Kami memasak harian dengan bahan premium, tanpa pengawet, dan sekadar penuh kasih sayang.", off2_cta: "Lihat menu",
+      off2_title: "Dibuat dengan kasih sayang", off2_text: "Kami memanggang setiap hari dengan bahan premium, tanpa pengawet, dan penuh kasih sayang.", off2_cta: "Lihat menu",
       menu_title: "Pilih kue Anda", menu_note: "Contoh kue dan harganya. Ganti di main.js dengan menu asli Anda.",
       band: "Hidup cuma sekali. Makan yang manis-manis dulu aja.",
       how_title: "Cara Pesan",
       s1_t: "Pilih", s1_p: "Pilih kue dari menu dan masukkan ke keranjang.",
       s2_t: "Konfirmasi", s2_p: "Buat pesanan, bayar lewat QRIS atau transfer, lalu kami konfirmasi waktu antar.",
-      s3_t: "Nikmati", s3_p: "Kamiantar kue segar ke depan pintu Anda, atau bisa diambil langsung.",
-      promo_title: "Beli 2 dapat 1 gratis", promo_text: "Pesan dua kue dan dapatkan cupcake ketiga gratis. Berlaku untuk pesanan di tempat dan antar.", promo_big: "2 kue + 1 cupcake gratis", promo_small: "Contoh promo. Ubah teks di index.html",
-      loc_title: "Di mana kami membak",
-      contact_title: "Ayo buat sesuatu yang manis", contact_text: "Pertanyaan tentang pesanan atau menu kue. Kami balas dalam satu hari kerja.",
+      s3_t: "Nikmati", s3_p: "Kami antar kue segar ke depan pintu Anda, atau bisa diambil langsung.",
+      promo_title: "Beli 2 dapat 1 gratis", promo_text: "Pesan dua kue dan dapatkan cupcake ketiga gratis. Berlaku untuk pesanan di tempat dan antar.", promo_big: "2 kue + 1 cupcake gratis", promo_small: "Selama persediaan masih ada.",
+      loc_title: "Di mana kami memanggang",
+      contact_title: "Ayo buat sesuatu yang manis", contact_text: "Pertanyaan tentang pesanan atau permintaan kue kustom. Kami balas dalam satu hari kerja.",
       f_name: "Nama", f_phone: "Telepon", f_msg: "Pesan", f_send: "Kirim lewat WhatsApp",
       foot_text: "Kue kustom untuk setiap acara.", foot_explore: "Jelajahi", foot_follow: "Ikuti", foot_built: "Hak cipta dilindungi",
       add: "Tambah ke keranjang", added: "Masuk keranjang", cart_empty: "Keranjang masih kosong", order_hi: "Halo [T]Guild's bakery, saya ingin memesan:", total: "Total"
@@ -76,7 +78,7 @@
 
   /* ---------- Render ---------- */
   function renderChips() {
-    var cats = ["all", "addon", "occasion", "preorder"];
+    var cats = ["all", "addons", "occasions", "caketypes", "preorder"];
     $("#chips").innerHTML = cats.map(function (c) {
       return '<button type="button" class="chip" data-cat="' + c + '" aria-pressed="' + (c === filter) + '">' + t("cat_" + c) + "</button>";
     }).join("");
@@ -85,12 +87,12 @@
   function renderGrid() {
     var list = CAKES.filter(function (d) { return filter === "all" || d.cat === filter; });
     $("#grid").innerHTML = list.map(function (d) {
-      var art = d.image ? '<img src="' + d.image + '" alt="' + d.name + '" loading="lazy">' : '<svg viewBox="0 0 100 60" aria-hidden="true"><path d="M10 26 H90 C90 46 72 56 50 56 C28 56 10 46 10 26 Z"/></svg>';
+      var art = d.image ? '<img src="' + d.image + '" alt="' + d.name + '" width="640" height="480" loading="lazy">' : '<svg viewBox="0 0 100 60" aria-hidden="true"><path d="M10 26 H90 C90 46 72 56 50 56 C28 56 10 46 10 26 Z"/></svg>';
       var tag = d.tag ? '<span class="tag">' + t("pre") + "</span>" : "";
       return '<article class="card"><div class="card__art">' + art + tag + '</div>' +
         '<div class="card__body"><h3>' + d.name + "</h3><p>" + (lang === "id" && d.desc_id ? d.desc_id : d.desc) + "</p>" +
-        '<div class="card__foot"><span class="price">' + rp(d.price) + "</span>" +
-        '<button type="button" class="btn btn--sm" data-add="' + d.id + '">' + t("add") + "</button></div></article>";
+        '<div class="card__foot"><span class="price">' + (d.price ? rp(d.price) : "—") + "</span>" +
+        (d.price ? '<button type="button" class="btn btn--sm" data-add="' + d.id + '">' + t("add") + "</button>" : '<button type="button" class="btn btn--sm" data-quote="' + d.id + '">' + t("quote") + "</button>") + "</div></article>";
     }).join("");
   }
 
@@ -142,6 +144,12 @@
       filter = el.dataset.cat; renderChips(); renderGrid(); closeNav(); return;
     }
 
+    if (el.dataset.quote) {
+      var q = CAKES.filter(function (x) { return String(x.id) === el.dataset.quote; })[0];
+      if (q) window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(t("quote_hi") + " " + q.name), "_blank", "noopener");
+      return;
+    }
+
     if (el.dataset.add) {
       cart[el.dataset.add] = (cart[el.dataset.add] || 0) + 1; saveCart(); toast(t("added")); return;
     }
@@ -176,6 +184,13 @@
   });
 
   /* ---------- Init ---------- */
+  var CFG = window.POC_CONFIG || {};
+  if (CFG.whatsapp) {
+    $$('a[href*="628XXXXXXXXXX"]').forEach(function (a) { a.href = a.href.replace("628XXXXXXXXXX", CFG.whatsapp); });
+  }
+  if (CFG.phoneDisplay) {
+    $$('a[href^="tel:"], a[href*="wa.me"]').forEach(function (a) { if (/X/.test(a.textContent)) a.innerHTML = a.innerHTML.replace(/0812 XXXX XXXX/, CFG.phoneDisplay); });
+  }
   $("#year").textContent = new Date().getFullYear();
   try { cart = JSON.parse(store("poc-cart") || "{}") || {}; } catch (e) { cart = {}; }
   var saved = store("poc-lang");
